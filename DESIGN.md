@@ -45,6 +45,12 @@ Toujours figer les coupes de ligne d'un titre dont la largeur est animée.
 7. **Équipe et technologies** : bandeau réactif à la vitesse du défilement.
 8. **Final** : les mains se rejoignent, le courant passe.
 
+## Musique
+
+Ré majeur, 90 bpm, toujours en retrait. Feutrée pendant la nuit, elle s'ouvre avec la
+lumière au contact des index (son dédié). Dans le couloir des projets, une seconde boucle
+rythmée la remplace en fondu, et chaque projet pose une note du côté où il passe.
+
 ## Règles
 
 - Des filets et de l'espace plutôt que des cartes.

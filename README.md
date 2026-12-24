@@ -35,6 +35,7 @@ components/
 lib/
   film.ts               Lecteur de film piloté au défilement
   film-cuts.ts          Les deux montages (horizontal, vertical) et l'image du contact
+  sound.ts              Musique : deux boucles dosées par le défilement
   scroll.ts             Moteur de défilement partagé et fonctions d'interpolation
   shapes.ts             Les neuf formes du nuage de particules
   geo.ts                Villes et arcs du globe
@@ -42,6 +43,7 @@ lib/
   i18n/                 Textes (français par défaut)
 public/
   film/                 Images WebP numérotées du film des mains
+  son/                  Musique (HeyGen, Lyria 4) et son du contact (ElevenLabs)
   geo/                  Points des continents et du cerveau (binaire compact)
   works/, projects/     Vignettes et captures longues des réalisations
 ```
@@ -81,5 +83,7 @@ L'ancien site (projet `progenius-ai`) tourne toujours, en secours : arrêter
 - Les animations jouent par défaut, même si l'appareil demande moins de mouvement : ces
   visiteurs voient alors, dès l'ouverture, un bouton « Réduire les animations » (aussi
   dans le pied de page) qui passe à une version calme, sans épinglage.
+- Musique : environ 2 Mo, téléchargés seulement après le premier clic ou toucher (règle des
+  navigateurs). Le bouton la coupe, et ce choix est mémorisé.
 - Sans JavaScript ou sans WebGL, tous les textes et liens restent lisibles.
 - Pages entièrement statiques, métadonnées, sitemap et robots.

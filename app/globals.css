@@ -954,3 +954,83 @@ body {
     margin-inline: auto;
   }
 }
+
+/* ——— Musique ——— */
+
+.sound {
+  display: none;
+}
+
+.js .sound {
+  position: fixed;
+  top: 5.4rem;
+  right: clamp(1rem, 3vw, 3rem);
+  z-index: 49;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  color: #f2f6fa;
+  background: rgba(7, 27, 45, 0.78);
+  backdrop-filter: blur(12px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.55s var(--ease-out), background-color 0.3s;
+}
+
+/* La barre de navigation s'efface : le bouton prend sa place. */
+.js .nav[data-hidden] ~ .sound {
+  top: 1rem;
+}
+
+.sound:hover {
+  background: #0f62b0;
+}
+
+.sound-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 1rem;
+}
+
+.sound-bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #5aaeff;
+  transform: scaleY(0.2);
+  transition: transform 0.3s;
+}
+
+.sound-bars i:nth-child(even) {
+  background: #ff8f45;
+}
+
+.sound[data-on] .sound-label {
+  display: none;
+}
+
+.sound[data-on] .sound-bars i {
+  animation: bars 1.33s ease-in-out infinite alternate;
+}
+
+.sound[data-on] .sound-bars i:nth-child(2) {
+  animation-duration: 0.89s;
+}
+
+.sound[data-on] .sound-bars i:nth-child(3) {
+  animation-duration: 1.11s;
+}
+
+.sound[data-on] .sound-bars i:nth-child(4) {
+  animation-duration: 0.67s;
+}
+
+@keyframes bars {
+  to {
+    transform: scaleY(1);
+  }
+}

@@ -5,6 +5,7 @@ import { defaultLocale, getDictionary } from "@/lib/i18n";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import Sound from "@/components/Sound";
 
 // Archivo est variable en graisse ET en largeur : l’axe « wdth » est animé
 // au défilement (les mains compriment le titre, le contact le libère).
@@ -80,6 +81,7 @@ export default function RootLayout({
       <body>
         <SmoothScroll>
           <Navbar />
+          <Sound />
           <main id="contenu" className="relative">{children}</main>
           <Footer />
         </SmoothScroll>

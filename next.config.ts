@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   // En cas de nouveau montage, changer le nom du dossier.
   headers: async () => [
     {
-      source: "/:dossier(film|geo|works|brand)/:fichier*",
+      source: "/:dossier(film|geo|works|brand|son)/:fichier*",
       headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
     },
   ],

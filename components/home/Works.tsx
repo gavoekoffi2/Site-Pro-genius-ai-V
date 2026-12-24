@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { deployedProjects as works } from "@/lib/data";
 import { getDictionary } from "@/lib/i18n";
 import { clamp, prefersReduced, range, useScrollFrame } from "@/lib/scroll";
+import { note } from "@/lib/sound";
 
 const dict = getDictionary().products;
 
@@ -81,6 +82,13 @@ export default function Works() {
       end.current.style.transform = `scale(${0.86 + 0.14 * o})`;
     }
   });
+
+  const heard = useRef(0);
+  useEffect(() => {
+    if (active === heard.current) return;
+    heard.current = active;
+    note(active, Math.sign(LANES[active % LANES.length][0]));
+  }, [active]);
 
   const w = works[active];
 
