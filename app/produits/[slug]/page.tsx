@@ -1,121 +1,85 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
-import Reveal from "@/components/ui/Reveal";
-import MagneticButton from "@/components/ui/MagneticButton";
-import FinalCTA from "@/components/sections/FinalCTA";
-import { products } from "@/lib/data";
+import { ArrowUpRight } from "lucide-react";
+import Button from "@/components/ui/Button";
+import Title from "@/components/ui/Title";
+import Rows from "@/components/Rows";
+import FinalCTA from "@/components/home/FinalCTA";
+import { deployedProjects, products } from "@/lib/data";
+
+/** Le slug du projet déployé diffère parfois de celui de la fiche produit. */
+const project: Record<string, string> = { "afrivox-ai": "afrivoxai", afritransfert: "afritransfer" };
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) return {};
-  return {
-    title: product.name,
-    description: `${product.tagline} ${product.description}`,
-  };
+  return { title: product.name, description: `${product.tagline} ${product.description}` };
 }
 
-export default async function ProductPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
-  if (!product) notFound();
+  const index = products.findIndex((p) => p.slug === slug);
+  if (index < 0) notFound();
+  const product = products[index];
+  const next = products[(index + 1) % products.length];
+  const live = deployedProjects.find((p) => p.slug === (project[slug] ?? slug));
 
   return (
     <>
-      <header className="relative overflow-hidden pb-16 pt-40 md:pb-24 md:pt-52">
-        <div
-          className="animate-aurora pointer-events-none absolute left-1/2 top-0 h-[65vmin] w-[100vmin] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-70"
-          style={{ background: `radial-gradient(ellipse, ${product.accent}26, transparent 70%)` }}
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-          <Reveal>
-            <Link href="/produits" className="link-arrow mb-10 !text-mist hover:!text-ember">
-              <ArrowLeft size={15} />
-              Tous les produits
-            </Link>
-          </Reveal>
-          <div className="mt-8 grid items-center gap-14 lg:grid-cols-2">
-            <div className="flex flex-col gap-6">
-              <Reveal delay={0.08}>
-                <span className="font-display text-[11px] uppercase tracking-[0.32em] text-mist/70">
-                  {product.category}
-                </span>
-              </Reveal>
-              <Reveal delay={0.14}>
-                <h1 className="font-display text-balance text-5xl font-semibold tracking-tight text-frost md:text-7xl">
-                  {product.name}
-                </h1>
-              </Reveal>
-              <Reveal delay={0.2}>
-                <p className="font-display text-xl text-frost/85 md:text-2xl">{product.tagline}</p>
-              </Reveal>
-              <Reveal delay={0.26}>
-                <p className="max-w-xl text-pretty leading-relaxed text-mist">{product.description}</p>
-              </Reveal>
-              <Reveal delay={0.32}>
-                <div className="mt-2 flex flex-wrap gap-4">
-                  <MagneticButton href="/contact">
-                    Demander une démo
-                    <ArrowUpRight size={17} strokeWidth={2.4} />
-                  </MagneticButton>
-                </div>
-              </Reveal>
+      <header data-tone="day" className="day overflow-hidden bg-bg">
+        <div className="page-light" aria-hidden />
+        <div className="shell grid items-center gap-12 pb-[10vh] pt-[20vh] lg:min-h-svh lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div>
+            <Title as="h1" className="t-hero">
+              {product.name}
+            </Title>
+            <p className="display t-lg rv mt-6 max-w-[22ch] text-cool">{product.tagline}</p>
+            <p className="lead rv mt-6 max-w-[52ch]">{product.description}</p>
+            <div className="rv mt-9 flex flex-wrap gap-3">
+              <Button href="/contact">Demander une démo</Button>
+              {live?.url && (
+                <a href={live.url} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                  Visiter le site
+                  <ArrowUpRight size={18} aria-hidden />
+                </a>
+              )}
             </div>
-
-            <Reveal delay={0.2} direction="left">
-              <div className="relative flex min-h-[320px] items-center justify-center overflow-hidden rounded-3xl border border-white/[0.08]">
-                <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-[0.15]`} />
-                <div
-                  className="absolute inset-0 opacity-40"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(140,180,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(140,180,255,0.07) 1px, transparent 1px)",
-                    backgroundSize: "30px 30px",
-                  }}
-                />
-                <span
-                  className="font-display animate-[float_8s_ease-in-out_infinite] text-9xl"
-                  style={{ color: product.accent, textShadow: `0 0 70px ${product.accent}` }}
-                  aria-hidden
-                >
-                  {product.symbol}
-                </span>
-              </div>
-            </Reveal>
           </div>
+          {live?.preview && (
+            <div className="rv">
+              <div className="tour tour-auto">
+                <Image src={live.preview} alt={`Interface de ${product.name}`} fill priority sizes="(min-width: 1024px) 52vw, 92vw" />
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
-      <section className="relative z-10 mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <div className="grid gap-5 sm:grid-cols-2">
-          {product.features.map((f, i) => (
-            <Reveal key={f} delay={i * 0.07}>
-              <div className="glass flex items-start gap-4 rounded-2xl p-6 transition-colors duration-500 hover:border-ember/25">
-                <span className="glass mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-                  <Check size={13} className="text-ember" strokeWidth={3} />
-                </span>
-                <p className="text-sm leading-relaxed text-frost/85">{f}</p>
-              </div>
-            </Reveal>
-          ))}
+      <section data-tone="day" className="day bg-bg py-[12vh]">
+        <div className="shell grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <Title className="t-xl max-w-[10ch] self-start lg:sticky lg:top-[18vh]">Ce que vous gagnez</Title>
+          <Rows items={product.features} />
         </div>
       </section>
 
+      <nav data-tone="day" aria-label="Produit suivant" className="day bg-bg pb-[16vh]">
+        <div className="shell">
+          <Link href={`/produits/${next.slug}`} className="group flex items-end justify-between gap-6 border-t border-line pt-8">
+            <span>
+              <span className="text-muted">Produit suivant</span>
+              <span className="row-name display t-hero mt-2 block">{next.name}</span>
+            </span>
+            <ArrowUpRight className="mb-3 shrink-0 text-cool transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-2" size={44} aria-hidden />
+          </Link>
+        </div>
+      </nav>
       <FinalCTA />
     </>
   );

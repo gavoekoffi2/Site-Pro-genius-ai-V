@@ -1,38 +1,51 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
 
-/**
- * Lenis pilote le scroll natif, GSAP ScrollTrigger se synchronise
- * sur son raf pour des animations parfaitement fluides.
- */
+/** Fige ou libère le défilement (menu ouvert, préchargement). */
+export function lockScroll(locked: boolean) {
+  document.documentElement.toggleAttribute("data-locked", locked);
+  if (locked) window.__lenis?.stop();
+  else window.__lenis?.start();
+}
+
+/** Inertie du défilement + révélation de tous les éléments `.rv` / `.rv-title`. */
 export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const lenis = new Lenis({
-      lerp: 0.09,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.4,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.095, autoRaf: true, anchors: true });
+    window.__lenis = lenis;
+    if (document.documentElement.hasAttribute("data-locked")) lenis.stop();
     return () => {
-      gsap.ticker.remove(raf);
       lenis.destroy();
+      delete window.__lenis;
     };
   }, []);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.isIntersecting) {
+            e.target.classList.add("on");
+            io.unobserve(e.target);
+          }
+      },
+      { rootMargin: "0px 0px -12% 0px" }
+    );
+    document.querySelectorAll(".rv:not(.on), .rv-title:not(.on)").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   return <>{children}</>;
 }

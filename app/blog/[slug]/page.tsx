@@ -2,19 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import Reveal from "@/components/ui/Reveal";
-import FinalCTA from "@/components/sections/FinalCTA";
+import Title from "@/components/ui/Title";
+import FinalCTA from "@/components/home/FinalCTA";
 import { blogPosts } from "@/lib/data";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
@@ -24,65 +20,39 @@ export async function generateMetadata({
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) notFound();
 
   return (
     <>
-      <article className="relative z-10 mx-auto max-w-3xl px-5 pb-24 pt-40 md:px-8 md:pt-52">
-        <Reveal>
-          <Link href="/blog" className="link-arrow !text-mist hover:!text-ember">
-            <ArrowLeft size={15} />
-            Tous les articles
+      <article data-tone="day" className="day bg-bg pb-[14vh] pt-[18vh]">
+        <div className="page-light" aria-hidden />
+        <div className="shell">
+          <Link href="/blog" className="inline-flex items-center gap-2 py-2 font-semibold text-cool">
+            <ArrowLeft size={18} aria-hidden />
+            <span className="ulink">Tous les articles</span>
           </Link>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-10 flex flex-wrap items-center gap-4 font-display text-[11px] uppercase tracking-[0.26em] text-mist/70">
-            <span className="rounded-full border border-ember/25 bg-ember/5 px-3 py-1 text-ember">
-              {post.category}
-            </span>
-            <span>{formatDate(post.date)}</span>
-            <span>·</span>
-            <span>{post.readTime} de lecture</span>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.14}>
-          <h1 className="font-display mt-6 text-balance text-3xl font-semibold leading-tight tracking-tight text-frost md:text-5xl">
+          <Title as="h1" className="t-hero mt-6 max-w-[20ch]">
             {post.title}
-          </h1>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <p className="mt-6 border-l-2 border-ember/40 pl-5 font-display text-lg leading-relaxed text-frost/80">
-            {post.excerpt}
+          </Title>
+          <p className="mt-8 flex flex-wrap gap-x-5 text-muted">
+            <span className="font-semibold text-warm">{post.category}</span>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span>{post.readTime} de lecture</span>
           </p>
-        </Reveal>
-
-        <div className="mt-10 flex flex-col gap-6">
-          {post.content.map((paragraph, i) => (
-            <Reveal key={i} delay={0.05}>
-              <p className="text-pretty leading-[1.85] text-mist">{paragraph}</p>
-            </Reveal>
-          ))}
+          <div className="mx-auto mt-[10vh] max-w-[40rem]">
+            <p className="display t-lg !leading-[1.25]">{post.excerpt}</p>
+            <div className="mt-12 flex flex-col gap-7 text-[1.1875rem] leading-[1.75]">
+              {post.content.map((p) => (
+                <p key={p.slice(0, 40)}>{p}</p>
+              ))}
+            </div>
+            <p className="mt-14 border-t border-line pt-6 text-muted">Par l’équipe Pro Genius AI</p>
+          </div>
         </div>
-
-        <Reveal delay={0.1}>
-          <div className="hairline mt-14" />
-          <p className="mt-6 text-sm text-mist/70">
-            Par l'équipe <span className="text-frost">Pro Genius AI</span> — l'intelligence artificielle
-            au service du potentiel humain.
-          </p>
-        </Reveal>
       </article>
-
       <FinalCTA />
     </>
   );

@@ -1,63 +1,73 @@
+"use client";
+
 import Link from "next/link";
+import { useRef } from "react";
 import { getDictionary } from "@/lib/i18n";
+import { lerp, prefersReduced, range, useScrollFrame } from "@/lib/scroll";
 import Logo from "./Logo";
 
-const dict = getDictionary();
+const { nav, footer, contact } = getDictionary();
 
 const columns = [
   {
-    title: dict.footer.columns.company,
+    title: footer.columns.company,
     links: [
-      { href: "/a-propos", label: dict.nav.about },
-      { href: "/etudes-de-cas", label: dict.nav.caseStudies },
-      { href: "/carrieres", label: dict.nav.careers },
-      { href: "/contact", label: dict.nav.contact },
+      ["/a-propos", nav.about],
+      ["/etudes-de-cas", nav.caseStudies],
+      ["/carrieres", nav.careers],
+      ["/contact", nav.contact],
     ],
   },
   {
-    title: dict.footer.columns.ecosystem,
+    title: footer.columns.ecosystem,
     links: [
-      { href: "/produits/graphiste-gpt", label: "Graphiste GPT" },
-      { href: "/produits/cutforge", label: "CutForge" },
-      { href: "/produits/afrivox-ai", label: "AfriVox AI" },
-      { href: "/produits/prosocial-ai", label: "ProSocial AI" },
-      { href: "/produits/afritransfert", label: "AfriTransfert" },
+      ["/produits", nav.products],
+      ["/produits/graphiste-gpt", "Graphiste GPT"],
+      ["/produits/cutforge", "CutForge"],
+      ["/produits/afrivox-ai", "AfriVox AI"],
+      ["/produits/prosocial-ai", "ProSocial AI"],
+      ["/produits/afritransfert", "AfriTransfert"],
     ],
   },
   {
-    title: dict.footer.columns.resources,
+    title: footer.columns.resources,
     links: [
-      { href: "/solutions", label: dict.nav.solutions },
-      { href: "/services", label: dict.nav.services },
-      { href: "/blog", label: dict.nav.blog },
+      ["/solutions", nav.solutions],
+      ["/services", nav.services],
+      ["/blog", nav.blog],
     ],
   },
 ];
 
 export default function Footer() {
+  const word = useRef<HTMLParagraphElement>(null);
+  useScrollFrame(word, ({ top, height, vh }) => {
+    if (!word.current || prefersReduced()) return;
+    // Le nom prend toute la largeur au moment où l’on touche le fond de la page.
+    word.current.style.fontVariationSettings = `"wdth" ${lerp(62, 125, range(vh - top, 0, height * 1.15))}`;
+  });
+
   return (
-    <footer className="relative z-10 border-t border-white/[0.06]">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div className="flex flex-col gap-5">
-            <Link href="/" aria-label="Pro Genius AI — Accueil">
+    <footer data-tone="night" className="night relative overflow-hidden border-t border-line bg-night">
+      <div className="shell pt-20">
+        <div className="grid gap-12 md:grid-cols-[1.7fr_repeat(3,1fr)]">
+          <div className="flex flex-col items-start gap-6">
+            <Link href="/" aria-label="Pro Genius AI, accueil">
               <Logo />
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-mist">{dict.footer.mission}</p>
+            <p className="max-w-[38ch] text-muted">{footer.mission}</p>
+            <a href={`mailto:${contact.direct.email}`} className="ulink font-semibold">
+              {contact.direct.email}
+            </a>
           </div>
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="font-display mb-5 text-[11px] font-medium uppercase tracking-[0.28em] text-mist/70">
-                {col.title}
-              </h3>
-              <ul className="flex flex-col gap-3">
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="text-sm text-frost/70 transition-colors duration-300 hover:text-ember"
-                    >
-                      {l.label}
+          {columns.map((c) => (
+            <div key={c.title}>
+              <h2 className="mb-4 font-semibold">{c.title}</h2>
+              <ul className="flex flex-col gap-1">
+                {c.links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-block py-1 text-muted transition-colors hover:text-fg">
+                      {label}
                     </Link>
                   </li>
                 ))}
@@ -65,17 +75,16 @@ export default function Footer() {
             </div>
           ))}
         </div>
-
-        <div className="hairline mt-14" />
-
-        <div className="mt-7 flex flex-col items-center justify-between gap-3 text-xs text-mist/60 md:flex-row">
-          <p>© {new Date().getFullYear()} Pro Genius AI. {dict.footer.rights}</p>
-          <p className="inline-flex items-center gap-2">
-            <span className="h-1 w-1 rounded-full bg-ember shadow-[0_0_6px_#ff9b45]" />
-            {dict.footer.madeIn}
+        <div className="mt-16 flex flex-col justify-between gap-2 text-sm text-muted md:flex-row">
+          <p>
+            © {new Date().getFullYear()} Pro Genius AI. {footer.rights}
           </p>
+          <p>{footer.madeIn}</p>
         </div>
       </div>
+      <p ref={word} className="footer-word display" aria-hidden>
+        <span className="text-cool">Pro</span> <span className="text-warm">Genius Ai</span>
+      </p>
     </footer>
   );
 }

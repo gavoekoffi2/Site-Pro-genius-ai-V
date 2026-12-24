@@ -1,22 +1,13 @@
 import Image from "next/image";
 
-interface LogoProps {
-  compact?: boolean;
-  className?: string;
-}
-
-/** Logo officiel fourni par Pro Genius AI — aucun monogramme de substitution. */
-export default function Logo({ compact = false, className = "" }: LogoProps) {
+/** Cerveau et couleurs du logo officiel, composés à l’horizontale. */
+export default function Logo() {
   return (
-    <span className={`inline-flex items-center ${className}`}>
-      <Image
-        src={compact ? "/brand/pro-genius-ai-mark.webp" : "/brand/pro-genius-ai-horizontal.webp"}
-        alt="Pro Genius AI"
-        width={compact ? 256 : 672}
-        height={compact ? 167 : 111}
-        priority
-        className={`${compact ? "h-10 w-auto object-contain" : "h-9 w-auto max-w-[13.5rem] object-contain object-left md:h-10"} drop-shadow-[0_0_18px_rgba(93,156,187,.2)]`}
-      />
+    <span className="inline-flex items-center gap-2.5">
+      <Image src="/brand/brain.webp" alt="" width={362} height={262} priority className="h-9 w-auto md:h-10" />
+      <span className="font-logo text-lg font-bold leading-none tracking-tight md:text-xl">
+        <span className="text-cool">Pro</span> <span className="text-warm">Genius Ai</span>
+      </span>
     </span>
   );
 }

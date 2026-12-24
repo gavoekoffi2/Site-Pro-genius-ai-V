@@ -1,21 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Archivo, Montserrat } from "next/font/google";
 import "./globals.css";
 import { defaultLocale, getDictionary } from "@/lib/i18n";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import NeuralBackground from "@/components/NeuralBackground";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// Archivo est variable en graisse ET en largeur : l’axe « wdth » est animé
+// au défilement (les mains compriment le titre, le contact le libère).
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Uniquement pour le nom dans le logo.
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: "700",
   display: "swap",
 });
 
@@ -59,20 +63,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030409",
-  colorScheme: "dark",
+  themeColor: "#02040d",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={defaultLocale} className="noise">
-      <body className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}>
+    <html lang={defaultLocale} className={`${archivo.variable} ${montserrat.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Posé avant le premier rendu : les états masqués n’existent qu’avec JS. */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+      </head>
+      <body>
         <SmoothScroll>
-          <NeuralBackground />
           <Navbar />
-          <main className="relative overflow-x-clip">{children}</main>
+          <main id="contenu" className="relative">{children}</main>
           <Footer />
         </SmoothScroll>
       </body>

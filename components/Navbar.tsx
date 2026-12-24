@@ -2,155 +2,131 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, X } from "lucide-react";
+import { lockScroll } from "@/components/providers/SmoothScroll";
 import { getDictionary } from "@/lib/i18n";
 import Logo from "./Logo";
 
-const dict = getDictionary();
+const { nav, contact } = getDictionary();
 
 const links = [
-  { href: "/a-propos", label: dict.nav.about },
-  { href: "/solutions", label: dict.nav.solutions },
-  { href: "/produits", label: dict.nav.products },
-  { href: "/services", label: dict.nav.services },
-  { href: "/etudes-de-cas", label: dict.nav.caseStudies },
-  { href: "/blog", label: dict.nav.blog },
-  { href: "/carrieres", label: dict.nav.careers },
+  { href: "/services", label: nav.services },
+  { href: "/solutions", label: "Solutions" },
+  { href: "/produits", label: nav.products },
+  { href: "/etudes-de-cas", label: nav.caseStudies },
+  { href: "/a-propos", label: nav.about },
+  { href: "/blog", label: "Blog" },
 ];
 
+/** Prend le ton (jour ou nuit) de ce qui passe dessous ; s’efface à la descente. */
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [night, setNight] = useState(pathname === "/");
+  const [hidden, setHidden] = useState(false);
+  const [solid, setSolid] = useState(false);
+  const menu = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
+    let last = window.scrollY;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const y = window.scrollY;
+      let tone = "day";
+      document.querySelectorAll<HTMLElement>("[data-tone]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top <= 40 && r.bottom > 40 && el.checkVisibility?.({ visibilityProperty: true }) !== false) tone = el.dataset.tone!;
+      });
+      setNight(tone === "night");
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 120);
+        last = y;
+      }
+      setSolid(y > 120);
     };
-  }, [open]);
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    };
+  }, [pathname]);
+
+  const close = () => menu.current?.close();
+  useEffect(close, [pathname]);
 
   return (
     <>
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 2.2, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-[90] transition-all duration-500 ${
-          scrolled ? "py-3" : "py-5"
-        }`}
+      <a href="#contenu" className="skip btn btn-solid day">
+        Aller au contenu
+      </a>
+      <header
+        className={`nav ${night ? "night" : "day"}`}
+        data-hidden={hidden || undefined}
+        data-solid={solid || undefined}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 md:px-8">
-          <Link href="/" className="relative z-10" aria-label="Pro Genius AI — Accueil">
+        <div className="shell flex h-[4.75rem] items-center justify-between gap-6">
+          <Link href="/" aria-label="Pro Genius AI, accueil">
             <Logo />
           </Link>
-
-          <nav
-            className={`hidden items-center gap-1 rounded-full px-2 py-1.5 transition-all duration-500 lg:flex ${
-              scrolled ? "glass-deep" : ""
-            }`}
-            aria-label="Navigation principale"
-          >
-            {links.map((l) => {
-              const active = pathname.startsWith(l.href);
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className={`relative rounded-full px-3.5 py-2 font-display text-[13px] tracking-wide transition-colors duration-300 ${
-                    active ? "text-frost" : "text-mist hover:text-frost"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-white/[0.07] ring-1 ring-white/10"
-                      transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
-                    />
-                  )}
-                  <span className="relative">{l.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="btn-primary !hidden !px-5 !py-2.5 text-sm lg:!inline-flex"
-            >
-              {dict.nav.contact}
-              <ArrowUpRight size={15} strokeWidth={2.4} />
+          <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+                className="nav-link text-[0.95rem] font-medium"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Link href="/contact" className="btn btn-solid !min-h-11 !px-5 !py-2 !text-[0.95rem]">
+              {nav.contact}
             </Link>
-            <button
-              onClick={() => setOpen((v) => !v)}
-              className="glass relative z-10 flex h-11 w-11 items-center justify-center rounded-full text-frost lg:hidden"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              aria-expanded={open}
-            >
-              {open ? <X size={19} /> : <Menu size={19} />}
+          </nav>
+          <button
+            type="button"
+            className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[7px] lg:hidden"
+            aria-label="Ouvrir le menu"
+            onClick={() => {
+              menu.current?.showModal();
+              lockScroll(true);
+            }}
+          >
+            <span className="h-0.5 w-6 bg-current" />
+            <span className="h-0.5 w-6 bg-current" />
+          </button>
+        </div>
+      </header>
+
+      <dialog ref={menu} className="menu night" aria-label="Menu" onClose={() => lockScroll(false)}>
+        <div className="flex h-full flex-col justify-between overflow-y-auto px-5 pb-8">
+          <div className="flex h-[4.75rem] shrink-0 items-center justify-between">
+            <Logo />
+            <button type="button" onClick={close} aria-label="Fermer le menu" className="-mr-2 grid h-11 w-11 place-items-center">
+              <X size={26} aria-hidden />
             </button>
           </div>
+          <ul className="flex flex-col gap-1 py-6">
+            {[...links, { href: "/contact", label: nav.contact }].map((l, i) => (
+              <li key={l.href} style={{ animationDelay: `${i * 45}ms` }}>
+                <Link href={l.href} onClick={close} className="display block py-1.5 text-[clamp(2rem,10vw,3.4rem)]">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a href={`mailto:${contact.direct.email}`} className="inline-flex items-center gap-1.5 text-muted">
+            {contact.direct.email} <ArrowUpRight size={16} aria-hidden />
+          </a>
         </div>
-      </motion.header>
-
-      {/* Menu mobile plein écran */}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[85] flex flex-col justify-center bg-[#030409]/95 px-8 backdrop-blur-2xl lg:hidden"
-          >
-            <nav className="flex flex-col gap-2" aria-label="Navigation mobile">
-              {[{ href: "/", label: dict.nav.home }, ...links, { href: "/contact", label: dict.nav.contact }].map(
-                (l, i) => (
-                  <motion.div
-                    key={l.href}
-                    initial={{ opacity: 0, x: -28, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-                    transition={{ delay: 0.08 + i * 0.055, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <Link
-                      href={l.href}
-                      className="font-display block py-2.5 text-3xl font-medium tracking-tight text-frost/90 transition-colors hover:text-ember"
-                    >
-                      {l.label}
-                    </Link>
-                  </motion.div>
-                )
-              )}
-            </nav>
-            <motion.div
-              className="hairline mt-10"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ delay: 0.6, duration: 0.8 }}
-            />
-            <motion.p
-              className="mt-6 text-sm text-mist"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.75 }}
-            >
-              {dict.meta.tagline}
-            </motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </dialog>
     </>
   );
 }
