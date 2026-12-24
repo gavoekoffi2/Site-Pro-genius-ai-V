@@ -61,6 +61,16 @@ dans `lib/i18n/index.ts`. L'UI ne consomme que `getDictionary()`.
 - **Études de cas** : publiées sans chiffres. Pour en afficher, ajouter `results`
   (valeurs confirmées) à l'étude concernée dans `lib/data.ts`
 
+## Déploiement
+
+Le site tourne sur le VPS Hostinger, dans le projet `progenius-ai-v2` du Docker
+Manager, décrit par `deploy/hostinger.yml`. Le conteneur construit le commit indiqué
+dans `COMMIT` puis le sert. Pour publier : pousser, remplacer `COMMIT` par le nouvel
+identifiant, puis redéployer ce fichier sous le même nom de projet.
+
+L'ancien site (projet `progenius-ai`) tourne toujours, en secours : arrêter
+`progenius-ai-v2` suffit pour qu'il reprenne la même adresse.
+
 ## Performance et accessibilité
 
 - Le film arrive en vagues (une image sur 8, puis 4, 2, 1) : la scène démarre après
