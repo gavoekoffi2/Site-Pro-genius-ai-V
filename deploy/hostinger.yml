@@ -1,0 +1,62 @@
+# Projet « progenius-ai-v2 » du Docker Manager Hostinger. Voir README, « Déploiement ».
+services:
+  site:
+    image: node:22-alpine
+    container_name: progenius-ai-v2
+    restart: unless-stopped
+    environment:
+      COMMIT: a8d4919bf1e3ffb2040a51085beaca5c88faf134
+      NEXT_TELEMETRY_DISABLED: "1"
+    # Construction en mémoire (/build) : le disque du serveur est presque plein.
+    command:
+      - sh
+      - -ec
+      - |
+        if [ ! -f "/app/$$COMMIT/ok" ]; then
+          cd /build
+          wget -qO- "https://codeload.github.com/gavoekoffi2/Site-Pro-genius-ai-V/tar.gz/$$COMMIT" | tar xz --strip-components=1
+          npm ci --no-audit --no-fund --cache /build/.npm
+          rm -rf /build/.npm
+          npm run build
+          mkdir -p "/app/$$COMMIT"
+          cp -r .next/standalone/. "/app/$$COMMIT/"
+          cp -r public "/app/$$COMMIT/"
+          cp -r .next/static "/app/$$COMMIT/.next/"
+          chown -R node:node "/app/$$COMMIT"
+          touch "/app/$$COMMIT/ok"
+          find /build -mindepth 1 -delete
+          find /app -mindepth 1 -maxdepth 1 ! -name "$$COMMIT" -exec rm -rf {} +
+        fi
+        cd "/app/$$COMMIT"
+        export NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+        exec su node -c "exec node server.js"
+    volumes:
+      - app:/app
+    tmpfs:
+      - /build:size=1700m,exec
+    mem_limit: 3g
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD", "wget", "-qO/dev/null", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 300s
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: web
+      traefik.http.routers.progenius-ai-v2.entrypoints: websecure
+      traefik.http.routers.progenius-ai-v2.rule: Host(`progeniusai.76.13.129.252.sslip.io`)
+      traefik.http.routers.progenius-ai-v2.priority: "1000"
+      traefik.http.routers.progenius-ai-v2.tls: "true"
+      traefik.http.routers.progenius-ai-v2.tls.certresolver: letsencrypt
+      traefik.http.services.progenius-ai-v2.loadbalancer.server.port: "3000"
+    networks:
+      - web
+
+volumes:
+  app:
+
+networks:
+  web:
+    external: true
