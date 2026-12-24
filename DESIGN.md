@@ -51,5 +51,5 @@ Toujours figer les coupes de ligne d'un titre dont la largeur est animée.
 - Pas de surtitre au-dessus de chaque titre, pas de numérotation décorative.
 - Une animation doit dire quelque chose du propos ; sinon, on l'enlève.
 - Tout état masqué dépend de `.js` : sans script, rien n'est caché.
-- Prévoir `prefers-reduced-motion` pour chaque nouvelle scène.
+- Prévoir la version calme (`:root[data-calm]`, `prefersReduced()`) de chaque nouvelle scène.
 - Texte courant : contraste d'au moins 4,5:1 sur les deux tons.

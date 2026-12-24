@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Title from "@/components/ui/Title";
 import { technologies } from "@/lib/data";
 import { getDictionary } from "@/lib/i18n";
-import { lerp, loopWhileVisible, prefersReduced, range, useScrollFrame } from "@/lib/scroll";
+import { lerp, loopWhileVisible, prefersReduced } from "@/lib/scroll";
 
 const { team, tech } = getDictionary();
 
@@ -46,11 +46,6 @@ function Marquee({ items, dir }: { items: string[]; dir: 1 | -1 }) {
 }
 
 export default function Equipe() {
-  const name = useRef<HTMLParagraphElement>(null);
-  useScrollFrame(name, ({ top, vh }) => {
-    if (!name.current || prefersReduced()) return;
-    name.current.style.fontVariationSettings = `"wdth" ${lerp(62, 122, range(vh - top, 0, vh * 0.7))}`;
-  });
   const half = technologies.length / 2;
 
   return (
@@ -58,16 +53,6 @@ export default function Equipe() {
       <div className="shell">
         <Title className="t-xl max-w-[16ch]">{team.title}</Title>
         <p className="lead rv mt-6 max-w-[52ch]">{team.sub}</p>
-
-        <div className="mt-[14vh] border-t border-line pt-10">
-          <p ref={name} className="display whitespace-nowrap text-[clamp(2.4rem,10.4vw,11rem)] leading-none">
-            {team.founder.name}
-          </p>
-          <div className="mt-8 grid gap-4 md:grid-cols-[1fr_1.2fr] md:gap-12">
-            <p className="t-md font-semibold text-warm">{team.founder.role}</p>
-            <p className="lead max-w-[48ch]">{team.founder.focus}</p>
-          </div>
-        </div>
 
         <dl className="mt-[12vh]">
           {team.expertise.map((e) => (

@@ -24,6 +24,7 @@ const montserrat = Montserrat({
 });
 
 const dict = getDictionary();
+const MODE = `var d=document.documentElement;d.classList.add("js");try{localStorage.getItem("calm")&&d.setAttribute("data-calm","")}catch(e){}`;
 const SITE_URL = "https://progenius.ai";
 
 export const metadata: Metadata = {
@@ -73,8 +74,8 @@ export default function RootLayout({
   return (
     <html lang={defaultLocale} className={`${archivo.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
-        {/* Posé avant le premier rendu : les états masqués n’existent qu’avec JS. */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        {/* Avant le premier rendu : les états masqués n’existent qu’avec JS, et la version calme est mémorisée. */}
+        <script dangerouslySetInnerHTML={{ __html: MODE }} />
       </head>
       <body>
         <SmoothScroll>

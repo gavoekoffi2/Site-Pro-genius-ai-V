@@ -86,6 +86,7 @@ export default function Works() {
 
   return (
     <section
+      id="visite"
       ref={section}
       data-tone="day"
       className="works day relative bg-bg"

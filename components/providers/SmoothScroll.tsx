@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { prefersReduced } from "@/lib/scroll";
 
 declare global {
   interface Window {
@@ -22,7 +23,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (prefersReduced()) return;
     const lenis = new Lenis({ lerp: 0.095, autoRaf: true, anchors: true });
     window.__lenis = lenis;
     if (document.documentElement.hasAttribute("data-locked")) lenis.stop();

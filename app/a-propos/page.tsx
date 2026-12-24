@@ -3,9 +3,6 @@ import PageHero from "@/components/PageHero";
 import Unveil from "@/components/Unveil";
 import Title from "@/components/ui/Title";
 import FinalCTA from "@/components/home/FinalCTA";
-import { getDictionary } from "@/lib/i18n";
-
-const { team } = getDictionary();
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -75,17 +72,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section data-tone="day" className="day bg-bg pb-[16vh]">
-        <div className="shell">
-          <div className="grid gap-6 border-t border-line pt-10 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-16">
-            <Title className="t-hero">{team.founder.name}</Title>
-            <div className="rv">
-              <p className="t-md font-semibold text-warm">{team.founder.role}</p>
-              <p className="lead mt-3">{team.founder.focus}</p>
-            </div>
-          </div>
-        </div>
-      </section>
       <FinalCTA />
     </>
   );

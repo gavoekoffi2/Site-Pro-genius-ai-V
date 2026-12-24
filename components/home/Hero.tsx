@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import CalmToggle from "@/components/CalmToggle";
 import Button from "@/components/ui/Button";
 import { lockScroll } from "@/components/providers/SmoothScroll";
 import { getDictionary } from "@/lib/i18n";
@@ -195,6 +196,8 @@ export default function Hero() {
           </span>
           {hero.scrollHint}
         </div>
+
+        <CalmToggle className="hero-calm" />
 
         <div ref={day} className="hero-day day absolute inset-0 bg-day" />
         <div className="hero-slogan day pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-10 px-5 text-center">

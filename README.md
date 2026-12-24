@@ -55,7 +55,7 @@ dans `lib/i18n/index.ts`. L'UI ne consomme que `getDictionary()`.
 ## Configuration de production
 
 - **Domaine** : remplacer `https://progenius.ai` dans `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`
-- **Identité** : le fondateur public affiché est Koffi GAVOE, CEO de Pro Genius AI
+- **Identité** : aucun nom de personne n'est affiché sur le site, à la demande du propriétaire
 - **E-mail de contact** : `contact.direct.email` (le formulaire envoie via `mailto:`;
   brancher une API route ou un service type Resend pour un envoi serveur)
 - **Études de cas** : publiées sans chiffres. Pour en afficher, ajouter `results`
@@ -78,6 +78,8 @@ L'ancien site (projet `progenius-ai`) tourne toujours, en secours : arrêter
   données : une image sur deux.
 - Seules les images proches de la position courante sont décodées.
 - Aucune boucle d'animation ne tourne hors de l'écran.
-- `prefers-reduced-motion` : scènes remplacées par des images fixes, sans épinglage.
+- Les animations jouent par défaut, même si l'appareil demande moins de mouvement : ces
+  visiteurs voient alors, dès l'ouverture, un bouton « Réduire les animations » (aussi
+  dans le pied de page) qui passe à une version calme, sans épinglage.
 - Sans JavaScript ou sans WebGL, tous les textes et liens restent lisibles.
 - Pages entièrement statiques, métadonnées, sitemap et robots.

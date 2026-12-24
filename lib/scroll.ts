@@ -93,8 +93,13 @@ export function useScrollFrame<T extends HTMLElement>(ref: RefObject<T | null>, 
   }, [ref]);
 }
 
+/**
+ * Version calme, choisie sur le site (voir CalmToggle) et non déduite de l'appareil :
+ * beaucoup d'ordinateurs ont les animations système coupées sans que leur
+ * propriétaire le sache, et ils perdaient toutes les scènes.
+ */
 export const prefersReduced = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof document !== "undefined" && document.documentElement.hasAttribute("data-calm");
 
 /** Boucle d'animation active uniquement quand `el` est à l'écran. */
 export function loopWhileVisible(el: Element, tick: (time: number, dt: number) => void) {

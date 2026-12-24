@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { getDictionary } from "@/lib/i18n";
 import { lerp, prefersReduced, range, useScrollFrame } from "@/lib/scroll";
+import CalmToggle from "./CalmToggle";
 import Logo from "./Logo";
 
 const { nav, footer, contact } = getDictionary();
@@ -79,6 +80,7 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} Pro Genius AI. {footer.rights}
           </p>
+          <CalmToggle className="self-start" />
           <p>{footer.madeIn}</p>
         </div>
       </div>

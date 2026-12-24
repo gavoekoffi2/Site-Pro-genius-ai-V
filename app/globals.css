@@ -325,7 +325,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+:root[data-calm] {
   *,
   *::before,
   *::after {
@@ -476,7 +476,7 @@ body {
 }
 
 /* Mouvement réduit : une image fixe du contact, puis le slogan, sans épinglage */
-@media (prefers-reduced-motion: reduce) {
+:root[data-calm] {
   .hero {
     height: auto;
   }
@@ -679,13 +679,11 @@ body {
   background: linear-gradient(to top, #02040d 12%, rgba(2, 4, 13, 0.82) 38%, transparent 66%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .js .final-still {
-    display: none;
-  }
+.js:not([data-calm]) .final-still {
+  display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
+:root[data-calm] {
   .works,
   .panel,
   .final {
@@ -735,7 +733,7 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+:root[data-calm] {
   .globe {
     height: auto;
   }
@@ -919,5 +917,40 @@ body {
   .final-film,
   .final-still {
     top: -19svh;
+  }
+}
+
+/* ——— Réglage du mouvement ——— */
+
+/* Pied de page : pour tous. Ouverture : pour qui a demandé moins de mouvement à son appareil. */
+.calm-toggle {
+  display: none;
+}
+
+.js .calm-toggle {
+  display: inline-block;
+}
+
+.js .hero-calm {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero-calm {
+    display: block;
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 4rem);
+    bottom: 1.6rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .js .hero-calm {
+    right: 0;
+    left: 0;
+    bottom: 5.6rem;
+    width: max-content;
+    margin-inline: auto;
   }
 }

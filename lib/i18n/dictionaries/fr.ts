@@ -138,12 +138,6 @@ const fr = {
     eyebrow: "L’équipe",
     title: "Une vision portée par des bâtisseurs.",
     sub: "Pro Genius AI orchestre produit, ingénierie et stratégie pour transformer des besoins africains réels en solutions IA utiles.",
-    founder: {
-      initials: "KG",
-      name: "Koffi GAVOE",
-      role: "Fondateur & CEO, Pro Genius AI",
-      focus: "Vision, stratégie produit et développement d’un écosystème IA conçu en Afrique pour rayonner au-delà du continent.",
-    },
     expertise: [
       { number: "01", title: "Produit & design", text: "Des expériences simples, premium et pensées autour des usages réels." },
       { number: "02", title: "Ingénierie IA", text: "Agents, voix, automatisations et plateformes développés comme un même système." },
