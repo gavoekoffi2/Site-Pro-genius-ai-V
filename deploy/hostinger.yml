@@ -5,7 +5,7 @@ services:
     container_name: progenius-ai-v2
     restart: unless-stopped
     environment:
-      COMMIT: a8d4919bf1e3ffb2040a51085beaca5c88faf134
+      COMMIT: 762e3cd85ee5ee00b3c9fd176f45e837e2bcbeab
       NEXT_TELEMETRY_DISABLED: "1"
     # Construction en mémoire (/build) : le disque du serveur est presque plein.
     command:
