@@ -7,15 +7,15 @@ import { caseStudies } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Études de cas",
   description:
-    "Des résultats concrets : comment les solutions IA de Pro Genius AI transforment les opérations d’entreprises et d’institutions africaines.",
+    "Du défi à la solution : comment les solutions IA de Pro Genius AI transforment les opérations d’entreprises et d’institutions africaines.",
 };
 
 export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
-        title="Des résultats, pas des promesses."
-        sub="Chaque déploiement est mesuré. Voici ce qui se passe quand l’intelligence artificielle rencontre l’exécution."
+        title="Du concret, pas des promesses."
+        sub="Un problème réel, une solution conçue pour lui. Voici ce qui se passe quand l’intelligence artificielle rencontre l’exécution."
       />
       <section data-tone="day" className="day bg-bg pb-[8vh]">
         <div className="shell">
@@ -23,6 +23,7 @@ export default function CaseStudiesPage() {
             <article key={c.slug} className="border-t border-line py-[11vh]">
               <p className="font-semibold text-warm">{c.sector}</p>
               <Title className="t-xl mt-4 max-w-[20ch]">{c.title}</Title>
+              {c.results && (
               <dl className="mt-[8vh] grid gap-10 sm:grid-cols-3 sm:gap-6">
                 {c.results.map((r) => (
                   <div key={r.label} className="rv flex flex-col-reverse justify-end">
@@ -33,6 +34,7 @@ export default function CaseStudiesPage() {
                   </div>
                 ))}
               </dl>
+              )}
               <div className="mt-[8vh] grid gap-9 md:grid-cols-2 md:gap-16">
                 <div className="rv">
                   <h3 className="display t-md">Le défi</h3>

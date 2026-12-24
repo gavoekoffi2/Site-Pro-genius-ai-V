@@ -270,51 +270,37 @@ export type CaseStudy = {
   title: string;
   challenge: string;
   solution: string;
-  results: { value: string; label: string }[];
+  /** Chiffres mesurés et confirmés par le client. Sans eux, la page n'affiche rien. */
+  results?: { value: string; label: string }[];
 };
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: "banque-agents-vocaux",
     sector: "Services financiers · Afrique de l’Ouest",
-    title: "Un service client qui répond en 3 secondes, 24h/24",
+    title: "Un service client qui répond dès le premier appel",
     challenge:
-      "Une institution financière recevait des milliers d’appels par jour. Temps d’attente moyen : 11 minutes. Un client sur trois raccrochait avant d’avoir parlé à un conseiller.",
+      "Une institution financière recevait un grand volume d’appels. L’attente était longue, et des clients raccrochaient avant d’avoir parlé à un conseiller.",
     solution:
       "Déploiement d’un agent vocal IA en première ligne : réponse instantanée, résolution automatique des demandes courantes et transfert intelligent des cas complexes avec tout leur contexte.",
-    results: [
-      { value: "-82%", label: "de temps d’attente moyen" },
-      { value: "67%", label: "des appels résolus sans humain" },
-      { value: "24/7", label: "de disponibilité réelle" },
-    ],
   },
   {
     slug: "distribution-automatisation",
     sector: "Distribution · Multi-pays",
-    title: "40 heures de saisie hebdomadaire réduites à zéro",
+    title: "La saisie manuelle des commandes, automatisée",
     challenge:
-      "Un groupe de distribution consolidait manuellement les commandes de dizaines de points de vente : ressaisies, erreurs, retards de facturation et visibilité quasi nulle sur les stocks.",
+      "Un groupe de distribution consolidait manuellement les commandes de ses points de vente : ressaisies, erreurs, retards de facturation et visibilité quasi nulle sur les stocks.",
     solution:
       "Chaîne d’automatisations IA : extraction automatique des bons de commande (photos, PDF, WhatsApp), validation intelligente, synchronisation ERP et alertes de stock prédictives.",
-    results: [
-      { value: "40h", label: "économisées chaque semaine" },
-      { value: "-95%", label: "d’erreurs de saisie" },
-      { value: "x3", label: "plus rapide sur la facturation" },
-    ],
   },
   {
     slug: "media-production-creative",
     sector: "Médias & création · Afrique centrale",
-    title: "Une production de contenus multipliée par cinq",
+    title: "Une production de contenus qui change d’échelle",
     challenge:
       "Un studio de création croulait sous la demande : chaque campagne exigeait des jours de déclinaisons graphiques et de montage vidéo, limitant le nombre de clients servis.",
     solution:
       "Adoption de Graphiste GPT et CutForge au cœur du flux de production : génération des déclinaisons, montages automatiques calibrés par plateforme, contrôle créatif humain en bout de chaîne.",
-    results: [
-      { value: "x5", label: "de volume de production" },
-      { value: "-70%", label: "de temps par campagne" },
-      { value: "+40%", label: "de nouveaux clients servis" },
-    ],
   },
 ];
 

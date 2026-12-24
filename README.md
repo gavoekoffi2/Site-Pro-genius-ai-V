@@ -58,8 +58,8 @@ dans `lib/i18n/index.ts`. L'UI ne consomme que `getDictionary()`.
 - **Identité** : le fondateur public affiché est Koffi GAVOE, CEO de Pro Genius AI
 - **E-mail de contact** : `contact.direct.email` (le formulaire envoie via `mailto:`;
   brancher une API route ou un service type Resend pour un envoi serveur)
-- **Études de cas** : anonymisées et illustratives dans `lib/data.ts` — à remplacer
-  par vos références réelles
+- **Études de cas** : publiées sans chiffres. Pour en afficher, ajouter `results`
+  (valeurs confirmées) à l'étude concernée dans `lib/data.ts`
 
 ## Performance et accessibilité
 
